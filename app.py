@@ -24,6 +24,7 @@ def load_artifacts():
         scaler = pickle.load(f)
     with open("models/feature_names.pkl", "rb") as f:
         feature_names = pickle.load(f)
+<<<<<<< HEAD
     with open("models/meta.pkl", "rb") as f:
         meta = pickle.load(f)
     return model, scaler, feature_names, meta
@@ -34,6 +35,17 @@ model, scaler, feature_names, meta = load_artifacts()
 st.markdown('<div class="header-block">', unsafe_allow_html=True)
 st.markdown("##  ANN Classification")
 st.markdown("##### Diabetes Prediction — Pima Indians Dataset")
+=======
+    return model, scaler, feature_names
+
+model, scaler, feature_names = load_artifacts()
+
+# ── Header ───────────────────────────────────────────────────────────────────
+st.markdown('<div class="header-block">', unsafe_allow_html=True)
+st.markdown("## ANN Classification")
+st.markdown("##### Diabetes Prediction — Pima Indians Dataset")
+st.info("This dataset is based on female patients (Pima Indian women, age ≥ 21)")
+>>>>>>> 0381d57d41acffb180edfdcbee7d06f86eea2017
 st.markdown('</div>', unsafe_allow_html=True)
 
 st.markdown("---")
@@ -45,7 +57,11 @@ with col1:
 with col2:
     st.markdown('<div class="info-card"><p class="card-label">Task</p><p class="card-value">Binary Classification</p></div>', unsafe_allow_html=True)
 with col3:
+<<<<<<< HEAD
     st.markdown(f'<div class="info-card"><p class="card-label">Test Accuracy</p><p class="card-value">{meta["test_accuracy"]*100:.2f}%</p></div>', unsafe_allow_html=True)
+=======
+    st.markdown('<div class="info-card"><p class="card-label">Test Accuracy</p><p class="card-value">~73%</p></div>', unsafe_allow_html=True)
+>>>>>>> 0381d57d41acffb180edfdcbee7d06f86eea2017
 
 st.markdown("---")
 
@@ -67,7 +83,11 @@ with c2:
 st.markdown("---")
 
 # ── Predict ──────────────────────────────────────────────────────────────────
+<<<<<<< HEAD
 if st.button("🔍  Predict", use_container_width=True):
+=======
+if st.button("  Predict", use_container_width=True):
+>>>>>>> 0381d57d41acffb180edfdcbee7d06f86eea2017
     input_data = np.array([[pregnancies, glucose, bp, skin, insulin, bmi, dpf, age]])
     input_scaled = scaler.transform(input_data)
     prob = float(model.predict(input_scaled, verbose=0)[0][0])
@@ -79,6 +99,10 @@ if st.button("🔍  Predict", use_container_width=True):
     if label == 1:
         st.markdown(
             f'<div class="result-box danger">'
+<<<<<<< HEAD
+=======
+            f'<span class="result-icon">⚠️</span>'
+>>>>>>> 0381d57d41acffb180edfdcbee7d06f86eea2017
             f'<span class="result-text">Diabetic</span>'
             f'<span class="result-conf">Confidence: {confidence*100:.1f}%</span>'
             f'</div>',
@@ -87,6 +111,10 @@ if st.button("🔍  Predict", use_container_width=True):
     else:
         st.markdown(
             f'<div class="result-box safe">'
+<<<<<<< HEAD
+=======
+            f'<span class="result-icon">✅</span>'
+>>>>>>> 0381d57d41acffb180edfdcbee7d06f86eea2017
             f'<span class="result-text">Not Diabetic</span>'
             f'<span class="result-conf">Confidence: {confidence*100:.1f}%</span>'
             f'</div>',
