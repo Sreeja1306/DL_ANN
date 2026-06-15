@@ -1,0 +1,91 @@
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+body, [data-testid="stAppViewContainer"] {
+    background-color: #0f1117;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+[data-testid="stSidebar"] { display: none; }
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.header-block {
+    background: linear-gradient(135deg, #1a1f35 0%, #0d2040 100%);
+    border-left: 4px solid #4a90e2;
+    padding: 18px 24px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* ── Info Cards ──────────────────────────────────────────────────────────── */
+.info-card {
+    background: #1a1f35;
+    border: 1px solid #2a3050;
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-align: center;
+}
+.card-label {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 4px 0;
+}
+.card-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: #4a90e2;
+    margin: 0;
+}
+
+/* ── Button ──────────────────────────────────────────────────────────────── */
+.stButton > button {
+    background: linear-gradient(135deg, #4a90e2, #3070c0) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 12px !important;
+    transition: opacity 0.2s;
+}
+.stButton > button:hover { opacity: 0.88; }
+
+/* ── Result Box ──────────────────────────────────────────────────────────── */
+.result-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border-radius: 10px;
+    margin: 12px 0;
+}
+.result-box.safe {
+    background: #0d2818;
+    border: 2px solid #2ecc71;
+}
+.result-box.danger {
+    background: #2b0f0f;
+    border: 2px solid #e74c3c;
+}
+.result-icon { font-size: 32px; }
+.result-text { font-size: 22px; font-weight: 700; flex: 1; }
+.result-box.safe .result-text  { color: #2ecc71; }
+.result-box.danger .result-text { color: #e74c3c; }
+.result-conf { font-size: 14px; color: #aaa; }
+
+/* ── Inputs ──────────────────────────────────────────────────────────────── */
+[data-testid="stNumberInput"] input {
+    background-color: #1a1f35 !important;
+    border: 1px solid #2a3050 !important;
+    color: #e0e0e0 !important;
+    border-radius: 6px !important;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.footer {
+    text-align: center;
+    color: #555;
+    font-size: 12px;
+    margin-top: 8px;
+}
